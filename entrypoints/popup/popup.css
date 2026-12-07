@@ -1,0 +1,85 @@
+body {
+  width: 340px;
+}
+.pop {
+  padding: 16px 18px 14px;
+  display: grid;
+  gap: 16px;
+}
+.pop header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pop .brand {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 36;
+  font-weight: 650;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.pop h1 {
+  font-size: 1.9rem;
+  font-variation-settings: 'opsz' 96;
+}
+.pop .stage {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.pop .dots {
+  display: flex;
+  gap: 6px;
+}
+.pop .dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.pop .dots i.done {
+  background: var(--mark);
+  border-color: var(--mark);
+}
+.pop .dots i.now {
+  border-color: var(--ink);
+}
+.pop .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pop .quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: 'opsz' 24;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.pop .bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pop .bar > b {
+  display: block;
+  height: 100%;
+  background: var(--mark);
+  transition: width 1s linear;
+}
+.pop footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.pop .stack {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}

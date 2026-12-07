@@ -1,0 +1,116 @@
+.block {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+.block .paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.block .wrap {
+  position: relative;
+  width: min(1040px, 100% - 48px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 56px;
+  align-items: center;
+  padding: 72px 0;
+}
+.block .brand {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.1rem;
+}
+.block h1 {
+  font-size: clamp(3rem, 8vw, 6.2rem);
+  font-variation-settings: 'opsz' 144;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.block .lede {
+  margin-top: 18px;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  max-width: 34ch;
+}
+.block mark {
+  /* the blocked site, "marked" like a line in a notebook */
+  background: linear-gradient(104deg, transparent 0.6%, var(--hl) 2%, var(--hl) 97%, transparent 99%);
+  color: var(--on-hl);
+  padding: 0 0.25em;
+  margin: 0 -0.1em;
+  border-radius: 0.2em;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.block .quote {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: 'opsz' 24;
+  font-size: 1.1rem;
+  color: var(--pencil);
+}
+.block .actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.block .actions .btn {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 1.02rem;
+}
+.block .wait {
+  margin-top: 28px;
+  max-width: 420px;
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+  animation: toast-in 0.25s ease;
+}
+.block .bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.block .bar b {
+  display: block;
+  height: 100%;
+  background: var(--mark);
+  transition: width 1s linear;
+}
+.block .dial {
+  animation: dial-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes dial-in {
+  from {
+    opacity: 0;
+    transform: rotate(-24deg) scale(0.92);
+  }
+}
+@media (max-width: 760px) {
+  .block .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 96px;
+  }
+  .block .dial {
+    justify-self: start;
+  }
+}

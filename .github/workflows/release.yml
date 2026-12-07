@@ -1,0 +1,33 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm compile && pnpm test
+      - run: pnpm zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: .output/*.zip
+      # Optional Chrome Web Store publish: add CWS_* secrets, then enable.
+      # - run: pnpm dlx chrome-webstore-upload-cli@3 upload --source .output/*-chrome.zip --auto-publish
+      #   env:
+      #     EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+      #     CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+      #     CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+      #     REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}

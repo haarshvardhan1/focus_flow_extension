@@ -1,0 +1,101 @@
+.ob {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.ob .paper {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 520px;
+  pointer-events: none;
+}
+.ob .frame {
+  position: relative;
+  width: min(680px, 100% - 40px);
+  margin: 0 auto;
+  padding: 36px 0 72px;
+  display: grid;
+  gap: 28px;
+}
+.ob .top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.15rem;
+}
+.ob .steps {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.86rem;
+  color: var(--pencil);
+}
+.ob .steps i {
+  width: 28px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line-strong);
+  transition: background 0.3s;
+}
+.ob .steps i.on {
+  background: var(--mark);
+}
+.ob h1 {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: -0.025em;
+}
+.ob .lede {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+.ob .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ob .chips .chip {
+  min-height: 40px;
+  padding: 0 16px;
+}
+.ob .nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ob .nav .btn {
+  min-height: 46px;
+  padding: 0 22px;
+}
+.ob .panel {
+  animation: step-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+  display: grid;
+  gap: 22px;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+.ob .check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ob .check .ok {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+}
